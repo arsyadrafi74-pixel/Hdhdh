@@ -1,0 +1,434 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TOTAL SYSTEM FAILURE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Creepster&family=Share+Tech+Mono&family=VT323&display=swap');
+
+        body {
+            background-color: #000;
+            color: #ff0000;
+            font-family: 'Share Tech Mono', monospace;
+            margin: 0;
+            overflow: hidden;
+            user-select: none;
+            cursor: none; /* Menyembunyikan kursor */
+        }
+
+        .phone-app {
+            max-width: 400px;
+            height: 100vh;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            background-color: #020000;
+            position: relative;
+            box-shadow: 0 0 50px rgba(255, 0, 0, 0.6);
+            overflow: hidden;
+        }
+
+        /* Latar Belakang Terminal Hacking */
+        #terminal-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            font-family: 'VT323', monospace;
+            font-size: 12px;
+            color: #770000;
+            line-height: 1;
+            word-wrap: break-word;
+            opacity: 0.6;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        /* Efek Glitch & Distorsi Utama */
+        .glitch-heavy {
+            animation: glitch-skew 0.5s infinite linear alternate-reverse;
+            position: relative;
+        }
+        .glitch-heavy::before, .glitch-heavy::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: transparent;
+        }
+        .glitch-heavy::before {
+            left: 3px;
+            text-shadow: -3px 0 #00ff00;
+            clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+            animation: glitch-anim 1s infinite linear alternate-reverse;
+        }
+        .glitch-heavy::after {
+            left: -3px;
+            text-shadow: -3px 0 #0000ff;
+            clip-path: polygon(0 80%, 100% 20%, 100% 100%, 0 100%);
+            animation: glitch-anim2 1.5s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-skew {
+            0% { transform: skew(0deg); }
+            20% { transform: skew(-10deg); }
+            40% { transform: skew(10deg); }
+            60% { transform: skew(0deg); filter: hue-rotate(90deg); }
+            80% { transform: skew(4deg); }
+            100% { transform: skew(-4deg); }
+        }
+
+        @keyframes glitch-anim {
+            0% { clip-path: inset(20% 0 80% 0); }
+            20% { clip-path: inset(60% 0 10% 0); }
+            40% { clip-path: inset(40% 0 50% 0); }
+            60% { clip-path: inset(80% 0 5% 0); }
+            80% { clip-path: inset(10% 0 70% 0); }
+            100% { clip-path: inset(30% 0 50% 0); }
+        }
+
+        /* Teks Horor Utama */
+        .creepy-text {
+            font-family: 'Creepster', cursive;
+            font-size: 4rem;
+            text-align: center;
+            text-shadow: 0 0 20px red, 0 0 40px darkred;
+            margin-top: 10%;
+            z-index: 10;
+            line-height: 1;
+        }
+
+        /* Teks Acak yang Muncul Tiba-tiba */
+        .random-popup {
+            position: absolute;
+            font-family: 'Creepster', cursive;
+            color: #fff;
+            text-shadow: 0 0 10px red;
+            pointer-events: none;
+            z-index: 30;
+            opacity: 0;
+            transform: scale(0.5);
+            animation: popup-anim 0.8s ease-out forwards;
+        }
+
+        @keyframes popup-anim {
+            0% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1.5); }
+            100% { opacity: 0; transform: scale(2); filter: blur(5px); }
+        }
+
+        /* Animasi Flicker CRT Ekstrem */
+        .crt-flicker {
+            animation: flicker 0.05s infinite alternate;
+        }
+        @keyframes flicker {
+            0% { opacity: 0.7; filter: contrast(150%); }
+            100% { opacity: 1; filter: contrast(100%); }
+        }
+
+        /* Noise Overlay (Semut TV) */
+        .noise-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.95" numOctaves="4" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+            opacity: 0.25;
+            pointer-events: none;
+            z-index: 20;
+            mix-blend-mode: overlay;
+        }
+
+        /* Indikator Kamera Palsu */
+        .cam-indicator {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            color: #fff;
+            z-index: 40;
+            background: rgba(0,0,0,0.5);
+            padding: 2px 8px;
+            border: 1px solid red;
+        }
+        .rec-dot {
+            width: 10px;
+            height: 10px;
+            background-color: red;
+            border-radius: 50%;
+            animation: blink-rec 1s infinite;
+        }
+        @keyframes blink-rec {
+            0%, 49% { opacity: 1; box-shadow: 0 0 10px red; }
+            50%, 100% { opacity: 0; box-shadow: none; }
+        }
+
+        /* Hitung Mundur Raksasa */
+        .countdown-container {
+            margin-top: auto;
+            margin-bottom: 20%;
+            text-align: center;
+            z-index: 10;
+            background: rgba(20, 0, 0, 0.8);
+            border-top: 2px solid red;
+            border-bottom: 2px solid red;
+            padding: 20px 0;
+            box-shadow: 0 0 30px rgba(255,0,0,0.5);
+        }
+        
+        .countdown-timer {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #ff0000;
+            text-shadow: 0 0 15px #ff0000;
+            letter-spacing: 5px;
+        }
+
+        /* Layar interaksi awal */
+        #start-screen {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #000;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Layar Pemicu Audio -->
+    <div id="start-screen" onclick="startNightmare()">
+        <p class="text-white animate-pulse text-xl">TAP TO UNLOCK SYSTEM</p>
+        <p class="text-gray-600 text-xs mt-2">(WARNING: FLASHING LIGHTS & LOUD AUDIO)</p>
+    </div>
+
+    <div class="phone-app crt-flicker hidden" id="main-container">
+        <div id="terminal-bg"></div>
+        <div class="noise-overlay"></div>
+
+        <!-- Fake Camera -->
+        <div class="cam-indicator">
+            <div class="rec-dot"></div>
+            <span>REC - LIVE TO DARK WEB</span>
+        </div>
+
+        <div class="creepy-text glitch-heavy mt-24" data-text="YOU ARE MINE">YOU ARE MINE</div>
+        
+        <div class="px-6 z-10 w-full relative mt-10">
+            <p class="text-xs text-red-500 font-bold mb-1 glitch-heavy" data-text="EXTRACTING SOUL...">EXTRACTING ALL DATA...</p>
+            <div class="w-full h-6 border border-red-500 bg-black relative mb-1">
+                <div id="progress-bar" class="h-full bg-red-800 w-0 transition-all duration-300"></div>
+                <div id="progress-text" class="absolute inset-0 flex items-center justify-center text-[12px] text-white mix-blend-difference font-bold">0%</div>
+            </div>
+            <p id="hack-log" class="text-[10px] text-red-400 h-16 overflow-hidden uppercase font-mono leading-tight"></p>
+        </div>
+
+        <div class="countdown-container">
+            <p class="text-white text-xs mb-2 tracking-widest animate-pulse">TIME UNTIL PERMANENT WIPE:</p>
+            <div class="countdown-timer" id="timer-display">00:59</div>
+            <p class="text-red-500 text-[10px] mt-2">NO CANCEL. NO ESCAPE.</p>
+        </div>
+
+        <!-- Container for random scary popups -->
+        <div id="popup-container"></div>
+    </div>
+
+    <script>
+        // --- INISIALISASI ---
+        const startScreen = document.getElementById('start-screen');
+        const mainContainer = document.getElementById('main-container');
+        const terminalBg = document.getElementById('terminal-bg');
+        const hackLog = document.getElementById('hack-log');
+        const progressBar = document.getElementById('progress-bar');
+        const progressText = document.getElementById('progress-text');
+        const timerDisplay = document.getElementById('timer-display');
+        const popupContainer = document.getElementById('popup-container');
+        
+        let audioCtx;
+        let isNightmareActive = false;
+
+        // --- AUDIO EFFECTS ---
+        function startAudio() {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            
+            // 1. Drone Background (Dengungan Mengerikan)
+            const droneOsc = audioCtx.createOscillator();
+            const droneGain = audioCtx.createGain();
+            droneOsc.type = 'sawtooth';
+            droneOsc.frequency.setValueAtTime(30, audioCtx.currentTime); // Sangat rendah
+            droneGain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+            droneOsc.connect(droneGain);
+            droneGain.connect(audioCtx.destination);
+            droneOsc.start();
+
+            // 2. Detak Jantung (Heartbeat)
+            setInterval(() => {
+                if(!isNightmareActive) return;
+                const hbOsc = audioCtx.createOscillator();
+                const hbGain = audioCtx.createGain();
+                hbOsc.type = 'sine';
+                hbOsc.frequency.setValueAtTime(50, audioCtx.currentTime);
+                hbGain.gain.setValueAtTime(1, audioCtx.currentTime);
+                hbGain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.5);
+                hbOsc.connect(hbGain);
+                hbGain.connect(audioCtx.destination);
+                hbOsc.start();
+                hbOsc.stop(audioCtx.currentTime + 0.5);
+                
+                // Efek visual detak jantung pada layar
+                mainContainer.style.boxShadow = "inset 0 0 100px rgba(255,0,0,0.8)";
+                setTimeout(() => { mainContainer.style.boxShadow = "0 0 50px rgba(255, 0, 0, 0.6)"; }, 150);
+            }, 800);
+
+            // 3. Suara Static / Jeritan Acak
+            setInterval(() => {
+                if(!isNightmareActive || Math.random() > 0.3) return; // 30% chance tiap detik
+                const noiseLen = Math.random() * 0.3 + 0.1;
+                const bufferSize = audioCtx.sampleRate * noiseLen;
+                const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = Math.random() * 2 - 1; // White noise
+                }
+                const noiseSource = audioCtx.createBufferSource();
+                noiseSource.buffer = buffer;
+                
+                // Filter noise biar terdengar tajam
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'highpass';
+                filter.frequency.value = 2000;
+                
+                const gain = audioCtx.createGain();
+                gain.gain.setValueAtTime(0.5, audioCtx.currentTime);
+                
+                noiseSource.connect(filter);
+                filter.connect(gain);
+                gain.connect(audioCtx.destination);
+                noiseSource.start();
+
+                // Efek Invert visual saat ada suara static
+                mainContainer.style.filter = "invert(100%) hue-rotate(180deg)";
+                setTimeout(() => { mainContainer.style.filter = "none"; }, noiseLen * 1000);
+
+            }, 2000);
+        }
+
+        // --- MULAI SIMULASI ---
+        function startNightmare() {
+            startScreen.classList.add('hidden');
+            mainContainer.classList.remove('hidden');
+            
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {});
+            }
+
+            isNightmareActive = true;
+            startAudio();
+            runVisualEffects();
+        }
+
+        // --- VISUAL EFFECTS ---
+        const fakeLogs = [
+            "BYPASSING KERNEL SECURITY...", 
+            "ENCRYPTING: /storage/emulated/0/DCIM", 
+            "UPLOADING: contacts_dump.db [SUCCESS]", 
+            "ACTIVATING MICROPHONE TAPPING...", 
+            "ACCESSING FRONT CAMERA [LIVE]", 
+            "WIPING SYSTEM REGISTRY...",
+            "LOCATION LOGGED: SENDING TO BOTNET...",
+            "I CAN SEE YOU...",
+            "THERE IS NOTHING YOU CAN DO."
+        ];
+
+        const scaryPopups = [
+            "I SEE YOU", "TOO LATE", "DON'T BLINK", "NO ESCAPE", 
+            "YOUR LIFE IS MINE", "WATCHING", "SMILE FOR THE CAMERA", "HA HA HA"
+        ];
+
+        function runVisualEffects() {
+            // Matrix Terminal Background
+            setInterval(() => {
+                let randomStr = '';
+                for(let i=0; i<40; i++) {
+                    randomStr += Math.random().toString(16).substr(2, 6) + " ";
+                }
+                terminalBg.innerHTML = randomStr + "<br>" + terminalBg.innerHTML.substring(0, 3000);
+            }, 50);
+
+            // Progress Bar & Logs
+            let progress = 0;
+            setInterval(() => {
+                if(progress < 100) {
+                    progress += Math.random() * 1.5;
+                    if(progress > 100) progress = 100;
+                    progressBar.style.width = progress + "%";
+                    progressText.innerText = Math.floor(progress) + "%";
+                }
+                if(Math.random() > 0.4) {
+                    const log = fakeLogs[Math.floor(Math.random() * fakeLogs.length)];
+                    const hex = "0x" + Math.floor(Math.random()*16777215).toString(16).toUpperCase();
+                    hackLog.innerHTML = `> [${hex}] ${log}<br>` + hackLog.innerHTML;
+                }
+            }, 300);
+
+            // Hitung Mundur (60 Detik)
+            let timeLeft = 59;
+            const timerInterval = setInterval(() => {
+                if(timeLeft < 0) {
+                    clearInterval(timerInterval);
+                    timerDisplay.innerText = "00:00";
+                    timerDisplay.classList.add('glitch-heavy');
+                    document.body.innerHTML = "<div style='background:red;width:100vw;height:100vh;display:flex;align-items:center;justify-content:center;color:black;font-size:5rem;font-family:monospace;font-weight:bold'>DELETED.</div>";
+                    return;
+                }
+                timerDisplay.innerText = "00:" + (timeLeft < 10 ? "0" : "") + timeLeft;
+                timeLeft--;
+            }, 1000);
+
+            // Pop-up Teror Acak
+            setInterval(() => {
+                if(Math.random() > 0.4) return;
+                
+                const popup = document.createElement('div');
+                popup.className = 'random-popup';
+                popup.innerText = scaryPopups[Math.floor(Math.random() * scaryPopups.length)];
+                
+                // Posisi Acak
+                const top = Math.random() * 80 + 10; // 10% - 90%
+                const left = Math.random() * 60 + 10;
+                popup.style.top = top + '%';
+                popup.style.left = left + '%';
+                
+                // Ukuran Acak
+                popup.style.fontSize = (Math.random() * 2 + 1) + 'rem';
+                
+                popupContainer.appendChild(popup);
+                
+                // Hapus elemen setelah animasi selesai (0.8s)
+                setTimeout(() => {
+                    popup.remove();
+                }, 800);
+            }, 600);
+        }
+
+        // Mencegah pengguna keluar dengan klik kanan
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        
+        // Mencegah interaksi keyboard (opsional)
+        document.addEventListener('keydown', e => {
+            if(e.key === 'Escape' || e.key === 'F11') e.preventDefault();
+        });
+    </script>
+</body>
+</html>
+
+
+```
+              
